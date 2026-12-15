@@ -12,6 +12,10 @@ The *MNIST* dataset is a publicly available file which can be found on [Kaggle](
 
 The model was trained using the **adam** optimizer (adaptive moment estimation). Its cost function used **sparse categorical cross entropy**, which outputted the respective probabilities for each category. This was used to give the top 3 chosen categories (numbers) for each given image.
 
+# Layers
+
+Model utilizes a series of convolutional layers with max-pooling-2D to capture subtle relationships between pixels at the start. Then, converts data to a 2D array and drops 30% to prevent the model from overfitting on training data, an issue commonly faced prior to this change. Finally, I added activation functions of RELU and SoftMax to condense and output results. RELU was chosen for its speed, and SoftMax chosen as I needed a probability output of data for each of the options from 0-9.
+
 ***
 
 ## Model Accuracy
@@ -42,8 +46,8 @@ Finally, the top prediction, along with the confidence level and next best 2 opt
 
 ***
 
-## Future Direction
+## Updates & Future Direction
 
-While the model is fairly decent at predicting the number if written in the same style as the training data, it's lacking when the style changes slightly or when images are rotated, making it too dependent on the training data. If I spend more time on the model, I will focus on expanding the dataset to include rotations and different styles, and train up to at least 5 epochs (Trained it with 2 epochs for given model) to improve accuracy. After adding this features in the future, the model will be much better at making its predictions. Thank you for viewing!
+Previously, I aimed to improve my model by adding image rotations. In this model, I've succeeded in rotating images within the MNIST dataset to account for slanted handwriting. Though, to improve the training time of the model and prevent overfitting, I reduced the number of epochs to 1. For future models, I would like to experiment with new layer types. During the process of coming up with optimal layers, I experimented unsuccessfully with Batch Normalization, which caused errors and heavily reduced accuracy in my model, either due to placement or incompatibility with the model. I aim to come up with the most optimal layer ordering in future commits. Thanks for viewing!
 
 
